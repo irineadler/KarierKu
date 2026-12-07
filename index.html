@@ -13,6 +13,11 @@
   --bg:#f4f6fb;
   --paper:#fff;
   --accent:#3157d5;
+  --doc-font:'Calibri', 'Segoe UI', Arial, sans-serif;
+  --paper-w:210mm;
+  --paper-h:297mm;
+  --paper-pad-y:15mm;
+  --paper-pad-x:16mm;
 }
 *{box-sizing:border-box}
 body{
@@ -56,7 +61,7 @@ button:active{transform:scale(.99)}
 .danger{background:#fff0f0;color:#b42318}
 .danger:hover{background:#ffe4e4}
 
-main{max-width:1460px;margin:22px auto;padding:0 20px}
+main{max-width:1480px;margin:22px auto;padding:0 20px}
 .hero{margin:0 0 16px}
 .hero h1{font-size:25px;margin:0 0 4px}
 .hero p{margin:0;color:var(--muted)}
@@ -67,7 +72,7 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
 
 .workspace{
   display:grid;
-  grid-template-columns:minmax(320px,.95fr) minmax(380px,1.05fr);
+  grid-template-columns:minmax(320px,.92fr) minmax(380px,1.08fr);
   gap:18px;
   align-items:start;
 }
@@ -143,25 +148,65 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
 }
 .toggle-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
 
-.template-row{display:flex;flex-wrap:wrap;gap:7px}
-.template{
+.cat-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.cat-pill{
+  font-size:11.5px;
+  padding:5px 10px;
+  border-radius:99px;
+  background:#f2f4f7;
+  color:#475467;
+  border:1px solid transparent;
+}
+.cat-pill.active{background:#182f79;color:#fff}
+
+.template-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(138px,1fr));
+  gap:8px;
+}
+.template-card{
   border:1px solid var(--line);
   background:#fff;
-  color:#475467;
-  padding:8px 11px;
-  font-size:13px;
+  color:#344054;
+  padding:9px 10px;
+  border-radius:10px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
 }
-.template:hover{border-color:#b8c4e0;background:#f8faff}
-.template.active{border-color:var(--brand);background:#eef2ff;color:#2445b5}
+.template-card:hover{border-color:#98b0ea;background:#f8faff}
+.template-card.active{border-color:var(--brand);background:#eef2ff;color:#1e3a8a;box-shadow:0 0 0 2px #3157d522}
+.template-card .tpl-title{font-weight:750;font-size:12.5px}
+.template-card .tpl-badge{
+  font-size:10px;
+  font-weight:650;
+  color:#667085;
+  text-transform:uppercase;
+  letter-spacing:.3px;
+}
+.template-card.active .tpl-badge{color:#2948b8}
+
 .template-note{
   font-size:12px;
   color:var(--muted);
-  margin-top:7px;
+  margin-top:8px;
   background:#f9fafb;
   border-radius:8px;
   padding:8px 10px;
   border:1px solid #eef0f4;
 }
+
+.swatches{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.swatch{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:2px solid #fff;
+  box-shadow:0 0 0 1px #cbd5e1;
+  padding:0;
+}
+.swatch.active{box-shadow:0 0 0 2px var(--brand);transform:scale(1.08)}
 
 .preview-head{
   display:flex;
@@ -173,167 +218,216 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
 }
 .preview-head h2{margin:0}
 .preview{
-  background:#e9edf5;
-  padding:18px;
+  background:#dfe5f0;
+  padding:20px;
   border-radius:10px;
-  min-height:720px;
+  min-height:740px;
   overflow:auto;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
 }
 
-/* Document Paper Styles */
+/* Base Paper Container with Dynamic Paper Dimensions */
 .paper{
   background:var(--paper);
-  width:100%;
-  max-width:720px;
-  min-height:900px;
-  margin:auto;
-  padding:44px 48px;
-  box-shadow:0 4px 18px #10182816;
+  width:var(--paper-w);
+  min-height:var(--paper-h);
+  padding:var(--paper-pad-y) var(--paper-pad-x);
+  box-shadow:0 6px 24px #1018281f;
   color:#222;
-  font-family:Arial,sans-serif;
+  font-family:var(--doc-font);
+  position:relative;
+  flex-shrink:0;
 }
-.paper-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:18px;
-  border-bottom:2px solid var(--accent);
-  padding-bottom:14px;
-  margin-bottom:18px;
+.paper h1{font-size:24px;line-height:1.2;margin:0 0 4px}
+.paper .subtitle{color:var(--accent);font-weight:700;font-size:13.5px;margin-bottom:7px}
+.paper .contact{font-size:11px;color:#475467;line-height:1.55;word-break:break-word}
+.paper h3{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.9px;
+  color:var(--accent);
+  border-bottom:1.5px solid #e2e8f0;
+  padding-bottom:4px;
+  margin:15px 0 7px;
 }
-.paper-identity{flex:1;min-width:0}
-.paper h1{font-size:27px;line-height:1.2;margin:0 0 4px}
-.paper .subtitle{color:var(--accent);font-weight:700;font-size:14px;margin-bottom:8px}
-.paper .contact{font-size:11.5px;color:#555;line-height:1.5;word-break:break-word}
+.paper p{margin:3.5px 0;font-size:12px;line-height:1.52;white-space:pre-line}
+.paper .entry{margin-bottom:7px}
+.paper .entry p{margin:2px 0}
 .paper-photo{
-  width:84px;
-  height:102px;
+  width:82px;
+  height:100px;
   object-fit:cover;
   border-radius:8px;
   border:1.5px solid var(--accent);
   flex-shrink:0;
 }
-.paper h3{
-  font-size:12px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  color:var(--accent);
-  border-bottom:1px solid #e2e6ec;
-  padding-bottom:4px;
-  margin:17px 0 8px;
-}
-.paper p{margin:4px 0;font-size:12.5px;line-height:1.55;white-space:pre-line}
-.paper .entry{margin-bottom:8px}
-.paper .entry p{margin:2px 0}
 
-/* Template Variations */
-.paper.tpl-classic{
-  font-family:Georgia,"Times New Roman",serif;
+/* Single Column Header */
+.paper-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:16px;
+  border-bottom:2px solid var(--accent);
+  padding-bottom:13px;
+  margin-bottom:15px;
 }
-.paper.tpl-classic .paper-top{
-  border-bottom:2px solid #2c3545;
-  text-align:left;
+.paper-identity{flex:1;min-width:0}
+
+/* 2-Column Layout Inspired by Resmume */
+.two-col-wrap{
+  display:grid;
+  grid-template-columns:33% 1fr;
+  gap:20px;
+  align-items:start;
 }
+.col-side{
+  background:#f8fafc;
+  padding:14px 13px;
+  border-radius:8px;
+  border:1px solid #e5e9f2;
+}
+.col-side h3{margin-top:12px}
+.col-side h3:first-child{margin-top:0}
+.col-main h3:first-child{margin-top:0}
+
+/* Template: Header Banner (Full color top banner + 2-column body) */
+.paper.tpl-banner .paper-top{
+  background:var(--accent);
+  color:#fff;
+  margin:calc(var(--paper-pad-y) * -1) calc(var(--paper-pad-x) * -1) 16px;
+  padding:20px var(--paper-pad-x);
+  border-bottom:0;
+}
+.paper.tpl-banner .paper-top h1,
+.paper.tpl-banner .paper-top .subtitle,
+.paper.tpl-banner .paper-top .contact{color:#fff}
+.paper.tpl-banner .paper-top .subtitle{opacity:.94}
+.paper.tpl-banner .paper-top .contact{opacity:.9}
+.paper.tpl-banner .paper-photo{border-color:#fff;border-radius:50%;width:82px;height:82px}
+
+/* Template: Sidebar 2 Kolom (Full-height colored/tinted left sidebar like Resmume Vienna/Stockholm) */
+.paper.tpl-sidebar .sidebar-layout{
+  display:grid;
+  grid-template-columns:34% 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.paper.tpl-sidebar .sidebar-pane{
+  background:color-mix(in srgb, var(--accent) 9%, #ffffff);
+  border-left:4px solid var(--accent);
+  border-radius:0 8px 8px 0;
+  padding:14px 13px;
+}
+.paper.tpl-sidebar .sidebar-photo{
+  width:84px;
+  height:84px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid var(--accent);
+  margin-bottom:10px;
+  display:block;
+}
+.paper.tpl-sidebar .sidebar-pane h1{font-size:20px;margin:0 0 3px;color:#111827}
+.paper.tpl-sidebar .sidebar-pane .subtitle{font-size:12.5px;margin-bottom:8px}
+.paper.tpl-sidebar .sidebar-pane .contact{font-size:10.8px;margin-bottom:10px;border-bottom:1px solid #d5ddec;padding-bottom:9px}
+.paper.tpl-sidebar .main-pane h3:first-child{margin-top:2px}
+
+/* Template: Timeline Karir (Vertical milestone line & nodes for Experience & Education) */
+.paper.tpl-timeline .tl-group{
+  border-left:2px solid var(--accent);
+  margin-left:6px;
+  padding-left:14px;
+}
+.paper.tpl-timeline .tl-group .entry{
+  position:relative;
+  margin-bottom:10px;
+}
+.paper.tpl-timeline .tl-group .entry::before{
+  content:"";
+  position:absolute;
+  left:-19.5px;
+  top:5px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+  border:2px solid #fff;
+  box-shadow:0 0 0 1.5px var(--accent);
+}
+
+/* Template: Monaco (2-Column Right Sidebar) */
+.paper.tpl-monaco{border-top:7px solid var(--accent)}
+.paper.tpl-monaco .paper-top{border-bottom:1.5px solid #cbd5e1;padding-bottom:14px}
+.paper.tpl-monaco .two-col-wrap{grid-template-columns:1fr 34%}
+.paper.tpl-monaco .col-side{background:#f9fafb;border:1px solid #e5e7eb}
+
+/* Template: Zurich (Compact High-Density 2-Column) */
+.paper.tpl-zurich{font-size:11.5px}
+.paper.tpl-zurich h1{font-size:22px}
+.paper.tpl-zurich h3{font-size:11px;margin:11px 0 5px;border-bottom:1px solid var(--accent)}
+.paper.tpl-zurich p{font-size:11.5px;line-height:1.45}
+.paper.tpl-zurich .two-col-wrap{grid-template-columns:32% 1fr;gap:15px}
+.paper.tpl-zurich .col-side{background:transparent;border:0;border-right:1px solid #e2e8f0;border-radius:0;padding:0 12px 0 0}
+
+/* Template: Cleanboxy (Boxed section cards) */
+.paper.tpl-cleanboxy .box-card{
+  border:1px solid #dce3ee;
+  border-top:3px solid var(--accent);
+  border-radius:7px;
+  padding:10px 12px;
+  margin-bottom:11px;
+  background:#fff;
+}
+.paper.tpl-cleanboxy .box-card h3{margin-top:0;border-bottom:1px solid #eef2f6}
+.paper.tpl-cleanboxy .two-col-wrap{grid-template-columns:34% 1fr;gap:14px}
+
+/* Template: Classic */
+.paper.tpl-classic .paper-top{border-bottom:2px solid #2c3545}
 .paper.tpl-classic .subtitle{color:#2c3545;font-style:italic}
-.paper.tpl-classic h3{
-  color:#2c3545;
-  border-bottom:1px solid #cbd5e1;
-  letter-spacing:.7px;
-}
+.paper.tpl-classic h3{color:#2c3545;border-bottom:1px solid #cbd5e1}
 .paper.tpl-classic .paper-photo{border-radius:4px;border-color:#2c3545}
 
-.paper.tpl-minimal{
-  font-family:"Helvetica Neue",Arial,sans-serif;
-  padding:40px 44px;
-}
-.paper.tpl-minimal .paper-top{
-  border-bottom:1px solid #d0d5dd;
-  padding-bottom:12px;
-}
+/* Template: Minimal */
+.paper.tpl-minimal .paper-top{border-bottom:1px solid #d0d5dd;padding-bottom:11px}
 .paper.tpl-minimal .subtitle{color:#475467;font-weight:600}
-.paper.tpl-minimal h3{
-  color:#344054;
-  border-bottom:0;
-  border-left:3px solid var(--accent);
-  padding-left:8px;
-  letter-spacing:.8px;
-}
-.paper.tpl-minimal .paper-photo{border-radius:50%;width:80px;height:80px;border-color:#d0d5dd}
+.paper.tpl-minimal h3{color:#344054;border-bottom:0;border-left:3px solid var(--accent);padding-left:8px}
+.paper.tpl-minimal .paper-photo{border-radius:50%;width:78px;height:78px;border-color:#d0d5dd}
 
-.paper.tpl-bold{
-  border-top:8px solid var(--accent);
-}
-.paper.tpl-bold .paper-top{
-  background:#f8fafc;
-  margin:-16px -16px 18px;
-  padding:18px;
-  border-radius:8px;
-  border-bottom:2px solid var(--accent);
-}
+/* Template: Executive */
+.paper.tpl-executive{border-left:6px solid var(--accent)}
+.paper.tpl-executive h3{border-bottom:1.5px solid var(--accent)}
 
-.paper.tpl-executive{
-  font-family:Georgia,serif;
-  border-left:6px solid var(--accent);
-  padding-left:40px;
-}
-.paper.tpl-executive .paper-top{
-  border-bottom:1.5px solid var(--accent);
-}
-.paper.tpl-executive h3{
-  border-bottom:1.5px solid var(--accent);
-  color:var(--accent);
-}
-
-/* ATS-Friendly Template: strict single-column, clean hierarchy, no photo clutter */
-.paper.tpl-ats{
-  font-family:Arial,Helvetica,sans-serif;
-  color:#111;
-  padding:38px 42px;
-  border:0;
-}
+/* Template: ATS-Friendly (Strict 1-column, clean black/dark text, no photo/sidebar) */
+.paper.tpl-ats{color:#111;border:0}
 .paper.tpl-ats .paper-top{
   display:block;
-  border-bottom:1.5px solid #222;
-  padding-bottom:10px;
-  margin-bottom:14px;
+  border-bottom:1.5px solid #111;
+  padding-bottom:9px;
+  margin-bottom:12px;
   background:transparent;
 }
-.paper.tpl-ats h1{
-  font-size:22px;
-  color:#111;
-  letter-spacing:0;
-}
-.paper.tpl-ats .subtitle{
-  color:#222;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:4px;
-}
-.paper.tpl-ats .contact{
-  color:#222;
-  font-size:11.5px;
-}
+.paper.tpl-ats h1{font-size:21px;color:#111}
+.paper.tpl-ats .subtitle{color:#111;font-size:12.5px;margin-bottom:3px}
+.paper.tpl-ats .contact{color:#111;font-size:11px}
 .paper.tpl-ats .paper-photo{display:none!important}
 .paper.tpl-ats h3{
   color:#111;
-  border-bottom:1px solid #444;
+  border-bottom:1px solid #333;
   border-left:0;
   padding-left:0;
-  letter-spacing:.5px;
-  font-size:12px;
-  margin:14px 0 6px;
+  font-size:11.5px;
+  margin:12px 0 5px;
 }
-.paper.tpl-ats p{
-  color:#111;
-  font-size:12px;
-  line-height:1.5;
-}
+.paper.tpl-ats p{color:#111;font-size:11.5px;line-height:1.48}
 
 /* Cover Letter Styles */
-.cover-paper p{font-size:13px;line-height:1.75;margin:12px 0}
-.cover-paper h2{font-size:15.5px;margin:20px 0 12px;color:var(--accent)}
-.cover-paper .date{text-align:right;margin-bottom:20px;font-size:12.5px}
-.cover-paper .source-note{font-size:12px;color:#475467;margin-top:-4px}
+.cover-paper p{font-size:12.5px;line-height:1.72;margin:11px 0}
+.cover-paper h2{font-size:15px;margin:18px 0 10px;color:var(--accent)}
+.cover-paper .date{text-align:right;margin-bottom:18px;font-size:12px}
+.cover-paper .source-note{font-size:11.5px;color:#475467;margin-top:-4px}
 .cover-paper.tpl-ats h2,
 .cover-paper.tpl-classic h2,
 .cover-paper.tpl-minimal h2{color:#182230}
@@ -362,35 +456,38 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
   margin-bottom:12px;
 }
 
-@media(max-width:900px){
+@media(max-width:1100px){
   .workspace{grid-template-columns:1fr}
-  .preview{padding:10px;min-height:540px}
-  .paper{padding:28px 24px;min-height:680px}
-  .paper.tpl-executive{padding-left:24px}
-  header{padding:12px 4%}
-  .tag{display:none}
+  .preview{padding:12px;min-height:520px;justify-content:flex-start}
 }
-@media(max-width:520px){
+@media(max-width:560px){
   main{padding:0 12px;margin:14px auto}
   .panel{padding:14px}
   .grid2{grid-template-columns:1fr}
   .hero h1{font-size:21px}
-  .paper{padding:22px 16px}
-  .paper-top{flex-direction:column;align-items:flex-start}
-  .paper-photo{width:72px;height:86px}
-  .preview{min-height:460px}
+  header{padding:12px 4%}
+  .tag{display:none}
 }
 @media print{
   body{background:#fff}
   header,main>.hero,.tabs,.editor,.preview-head,.hint,.status-bar{display:none!important}
-  main{margin:0;padding:0}
+  main{margin:0;padding:0;max-width:none}
   .workspace{display:block}
-  .preview{padding:0;background:#fff;min-height:0;overflow:visible}
-  .paper{box-shadow:none;max-width:none;width:100%;min-height:0;padding:12mm 14mm;border-left-width:4px}
+  .preview{padding:0;background:#fff;min-height:0;overflow:visible;display:block}
+  .paper{
+    box-shadow:none;
+    width:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:var(--paper-pad-y) var(--paper-pad-x)!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
   .panel{border:0;padding:0;box-shadow:none}
   .preview-panel{display:block!important}
 }
 </style>
+<style id="dynamicPageRule">@page { size: A4 portrait; margin: 0; }</style>
 </head>
 <body>
 <header>
@@ -408,7 +505,7 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
 <main>
   <div class="hero">
     <h1>Bangun kesan pertama yang kuat.</h1>
-    <p>Isi informasi, pilih desain, lalu lihat hasil dokumen atau unduh ke Word / PDF secara langsung.</p>
+    <p>Pilih template bergaya modern (Sidebar 2 Kolom, Header Banner, Timeline, atau ATS), atur font profesional, serta sesuaikan ukuran kertas A4, Letter, F4, Legal, atau Kustom.</p>
   </div>
 
   <div class="tabs">
@@ -433,7 +530,7 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
             <input id="photoInput" type="file" accept="image/*" style="max-width:220px;font-size:12px" onchange="handlePhotoUpload(event)">
             <button class="danger" type="button" style="padding:7px 10px;font-size:12px" onclick="clearPhoto()">Hapus / Tanpa Foto</button>
           </div>
-          <div class="hint" style="margin-top:6px">Format gambar (JPG, PNG, WebP). Template <strong>ATS Ramah Sistem</strong> otomatis menyembunyikan foto agar mudah dibaca sistem rekrutmen.</div>
+          <div class="hint" style="margin-top:6px">Format gambar (JPG, PNG, WebP). Template <strong>ATS Ramah Sistem</strong> otomatis menyembunyikan foto agar mudah dipindai sistem rekrutmen.</div>
         </div>
 
         <div class="field"><label for="name">Nama lengkap</label><input id="name" placeholder="Contoh: Andi Pratama"></div>
@@ -476,44 +573,153 @@ main{max-width:1460px;margin:22px auto;padding:0 20px}
         <div class="field"><label for="closing">Paragraf penutup</label><textarea id="closing">Besar harapan saya untuk memperoleh kesempatan mengikuti tahap wawancara agar dapat menjelaskan kualifikasi saya lebih lanjut. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</textarea></div>
       </div>
 
-      <h3>Desain dokumen</h3>
-      <div class="template-row" id="templates">
-        <button class="template active" type="button" data-template="modern" onclick="setTemplate('modern')">Modern</button>
-        <button class="template" type="button" data-template="classic" onclick="setTemplate('classic')">Klasik</button>
-        <button class="template" type="button" data-template="minimal" onclick="setTemplate('minimal')">Minimalis</button>
-        <button class="template" type="button" data-template="bold" onclick="setTemplate('bold')">Profesional</button>
-        <button class="template" type="button" data-template="executive" onclick="setTemplate('executive')">Eksekutif</button>
-        <button class="template" type="button" data-template="ats" onclick="setTemplate('ats')">ATS Ramah Sistem</button>
-      </div>
-      <div id="templateNote" class="template-note">Desain <strong>Modern</strong>: tata letak bersih dengan aksen warna pilihan untuk CV dan surat lamaran.</div>
-
-      <div class="field" style="margin-top:13px">
-        <label for="accent">Warna aksen</label>
-        <select id="accent">
-          <option value="#3157d5">Biru profesional</option>
-          <option value="#087e6b">Hijau elegan</option>
-          <option value="#7137a8">Ungu modern</option>
-          <option value="#263238">Abu gelap</option>
-          <option value="#a35b24">Cokelat hangat</option>
-        </select>
+      <h3>1. Desain & Template CV / Surat</h3>
+      <div class="cat-pills" id="catFilters">
+        <button class="cat-pill active" type="button" data-cat="all" onclick="filterCategory('all')">Semua (11)</button>
+        <button class="cat-pill" type="button" data-cat="resmume" onclick="filterCategory('resmume')">Gaya Resmume (2 Kolom)</button>
+        <button class="cat-pill" type="button" data-cat="1col" onclick="filterCategory('1col')">1 Kolom & Timeline</button>
+        <button class="cat-pill" type="button" data-cat="ats" onclick="filterCategory('ats')">Ramah ATS</button>
       </div>
 
-      <div class="actions">
+      <div class="template-grid" id="templates">
+        <button class="template-card active" type="button" data-template="sidebar" data-cat="resmume" onclick="setTemplate('sidebar')">
+          <span class="tpl-title">Sidebar 2 Kolom</span>
+          <span class="tpl-badge">Resmume • Panel Samping</span>
+        </button>
+        <button class="template-card" type="button" data-template="banner" data-cat="resmume" onclick="setTemplate('banner')">
+          <span class="tpl-title">Header Banner</span>
+          <span class="tpl-badge">Resmume • Blok Atas</span>
+        </button>
+        <button class="template-card" type="button" data-template="timeline" data-cat="1col" onclick="setTemplate('timeline')">
+          <span class="tpl-title">Timeline Karir</span>
+          <span class="tpl-badge">Kronologis • Garis Waktu</span>
+        </button>
+        <button class="template-card" type="button" data-template="monaco" data-cat="resmume" onclick="setTemplate('monaco')">
+          <span class="tpl-title">Monaco</span>
+          <span class="tpl-badge">2 Kolom • Sidebar Kanan</span>
+        </button>
+        <button class="template-card" type="button" data-template="zurich" data-cat="resmume" onclick="setTemplate('zurich')">
+          <span class="tpl-title">Zurich</span>
+          <span class="tpl-badge">2 Kolom • Padat & Rapi</span>
+        </button>
+        <button class="template-card" type="button" data-template="cleanboxy" data-cat="resmume" onclick="setTemplate('cleanboxy')">
+          <span class="tpl-title">Cleanboxy</span>
+          <span class="tpl-badge">2 Kolom • Kartu Terkotak</span>
+        </button>
+        <button class="template-card" type="button" data-template="modern" data-cat="1col" onclick="setTemplate('modern')">
+          <span class="tpl-title">Modern</span>
+          <span class="tpl-badge">1 Kolom • Bersih</span>
+        </button>
+        <button class="template-card" type="button" data-template="classic" data-cat="1col" onclick="setTemplate('classic')">
+          <span class="tpl-title">Klasik</span>
+          <span class="tpl-badge">1 Kolom • Formal</span>
+        </button>
+        <button class="template-card" type="button" data-template="minimal" data-cat="1col" onclick="setTemplate('minimal')">
+          <span class="tpl-title">Minimalis</span>
+          <span class="tpl-badge">1 Kolom • Ringan</span>
+        </button>
+        <button class="template-card" type="button" data-template="executive" data-cat="1col" onclick="setTemplate('executive')">
+          <span class="tpl-title">Eksekutif</span>
+          <span class="tpl-badge">1 Kolom • Berwibawa</span>
+        </button>
+        <button class="template-card" type="button" data-template="ats" data-cat="ats" onclick="setTemplate('ats')">
+          <span class="tpl-title">ATS Ramah Sistem</span>
+          <span class="tpl-badge">ATS • Tanpa Foto</span>
+        </button>
+      </div>
+      <div id="templateNote" class="template-note"><strong>Sidebar 2 Kolom</strong>: panel samping penuh untuk foto, kontak, keahlian, dan sertifikat, sementara kolom utama memuat profil, pengalaman kerja, serta pendidikan.</div>
+
+      <h3>2. Tipografi & Warna Aksen</h3>
+      <div class="grid2">
+        <div class="field">
+          <label for="fontFamily">Font profesional</label>
+          <select id="fontFamily" onchange="render()">
+            <optgroup label="Sans-Serif Modern (Bersih & ATS)">
+              <option value="'Calibri', 'Segoe UI', Arial, sans-serif">Calibri / Segoe UI (Standar Korporat)</option>
+              <option value="Arial, Helvetica, sans-serif">Arial / Helvetica (Universal & ATS)</option>
+              <option value="Inter, system-ui, -apple-system, sans-serif">Inter / System Sans (Modern Digital)</option>
+              <option value="'Trebuchet MS', 'Gill Sans', sans-serif">Trebuchet MS (Humanis & Rapi)</option>
+              <option value="Verdana, Geneva, sans-serif">Verdana (Keterbacaan Tinggi)</option>
+            </optgroup>
+            <optgroup label="Serif Formal (Eksekutif & Akademik)">
+              <option value="Georgia, 'Times New Roman', serif">Georgia (Editorial & Elegan)</option>
+              <option value="'Times New Roman', Times, serif">Times New Roman (Klasik Resmi)</option>
+              <option value="'Palatino Linotype', 'Book Antiqua', Palatino, serif">Palatino / Book Antiqua (Eksekutif)</option>
+              <option value="Garamond, 'Times New Roman', serif">Garamond (Halus & Berkelas)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field">
+          <label for="accent">Warna aksen</label>
+          <select id="accent" onchange="syncAccentSwatch();render()">
+            <option value="#1e293b">Hitam Slate (Minimalis)</option>
+            <option value="#3157d5" selected>Biru Profesional</option>
+            <option value="#0f3d7a">Biru Dongker (Navy)</option>
+            <option value="#087e6b">Hijau Zamrud (Emerald)</option>
+            <option value="#6d28d9">Ungu Kreatif</option>
+            <option value="#b91c1c">Merah Marun</option>
+            <option value="#a35b24">Cokelat Hangat</option>
+          </select>
+          <div class="swatches" id="accentSwatches" aria-label="Pilihan cepat warna">
+            <button type="button" class="swatch" style="background:#1e293b" data-color="#1e293b" title="Hitam Slate" onclick="pickAccent('#1e293b')"></button>
+            <button type="button" class="swatch active" style="background:#3157d5" data-color="#3157d5" title="Biru Profesional" onclick="pickAccent('#3157d5')"></button>
+            <button type="button" class="swatch" style="background:#0f3d7a" data-color="#0f3d7a" title="Biru Dongker" onclick="pickAccent('#0f3d7a')"></button>
+            <button type="button" class="swatch" style="background:#087e6b" data-color="#087e6b" title="Hijau Zamrud" onclick="pickAccent('#087e6b')"></button>
+            <button type="button" class="swatch" style="background:#6d28d9" data-color="#6d28d9" title="Ungu Kreatif" onclick="pickAccent('#6d28d9')"></button>
+            <button type="button" class="swatch" style="background:#b91c1c" data-color="#b91c1c" title="Merah Marun" onclick="pickAccent('#b91c1c')"></button>
+            <button type="button" class="swatch" style="background:#a35b24" data-color="#a35b24" title="Cokelat Hangat" onclick="pickAccent('#a35b24')"></button>
+          </div>
+        </div>
+      </div>
+
+      <h3>3. Pengaturan Ukuran Dokumen & Margin</h3>
+      <div class="grid2">
+        <div class="field">
+          <label for="paperSize">Ukuran kertas</label>
+          <select id="paperSize" onchange="handlePaperSizeChange()">
+            <option value="A4" selected>A4 (210 × 297 mm — Standar Indonesia)</option>
+            <option value="LETTER">US Letter (215,9 × 279,4 mm)</option>
+            <option value="F4">F4 / Folio (215 × 330 mm)</option>
+            <option value="LEGAL">US Legal (215,9 × 355,6 mm)</option>
+            <option value="CUSTOM">Ukuran Kustom (mm)...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="paperMargin">Margin halaman</label>
+          <select id="paperMargin" onchange="applyPaperDimensions()">
+            <option value="narrow">Sempit (10 mm — Muat Banyak)</option>
+            <option value="normal" selected>Normal (15 mm — Seimbang)</option>
+            <option value="wide">Lebar (20 mm — Lega)</option>
+          </select>
+        </div>
+      </div>
+      <div id="customSizeRow" class="grid2 hidden">
+        <div class="field">
+          <label for="customWidth">Lebar dokumen (mm)</label>
+          <input id="customWidth" type="number" min="100" max="450" value="210" oninput="applyPaperDimensions()">
+        </div>
+        <div class="field">
+          <label for="customHeight">Tinggi dokumen (mm)</label>
+          <input id="customHeight" type="number" min="140" max="600" value="297" oninput="applyPaperDimensions()">
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top:6px">
         <button class="soft" type="button" onclick="saveData()">Simpan data</button>
         <button class="plain" type="button" onclick="loadData()">Muat data tersimpan</button>
         <button class="soft" type="button" onclick="exportWord()">Unduh Word (.doc)</button>
       </div>
       <div id="statusBar" class="status-bar" role="status" aria-live="polite"></div>
-      <p class="hint">Data disimpan secara lokal di browser pada perangkat ini. Gunakan <strong>Ekspor Word (.doc)</strong> untuk mengedit di Microsoft Word / Google Docs / LibreOffice, atau <strong>Cetak / Simpan PDF</strong> untuk menyimpan PDF.</p>
+      <p class="hint">Pengaturan ukuran kertas otomatis diterapkan pada pratinjau langsung, dialog <strong>Cetak / Simpan PDF</strong> (<code>@page</code>), maupun ukuran halaman ekspor <strong>Word (.doc)</strong>.</p>
     </section>
 
     <section class="panel preview-panel">
       <div class="preview-head">
         <h2>Pratinjau dokumen</h2>
-        <span class="tag" id="previewMeta">Live preview • CV</span>
+        <span class="tag" id="previewMeta">Live preview • CV • Sidebar 2 Kolom • A4</span>
       </div>
       <div class="preview">
-        <article class="paper tpl-modern" id="paper"></article>
+        <article class="paper tpl-sidebar" id="paper"></article>
       </div>
     </section>
   </div>
@@ -527,37 +733,72 @@ const ids = [
   'opening','qualification','closing'
 ];
 
+const PAPER_PRESETS = {
+  A4:     { label: 'A4',     w: 210,   h: 297,   cssSize: 'A4 portrait' },
+  LETTER: { label: 'Letter', w: 215.9, h: 279.4, cssSize: 'letter portrait' },
+  F4:     { label: 'F4',     w: 215,   h: 330,   cssSize: '215mm 330mm' },
+  LEGAL:  { label: 'Legal',  w: 215.9, h: 355.6, cssSize: 'legal portrait' }
+};
+
+const MARGIN_PRESETS = {
+  narrow: { y: 10, x: 11 },
+  normal: { y: 15, x: 16 },
+  wide:   { y: 20, x: 21 }
+};
+
+const TWO_COL_TEMPLATES = new Set(['sidebar', 'banner', 'monaco', 'zurich', 'cleanboxy']);
+
 const TEMPLATE_META = {
+  sidebar: {
+    label: 'Sidebar 2 Kolom',
+    desc: '<strong>Sidebar 2 Kolom</strong> (Gaya Resmume): panel samping beraksen warna untuk foto, kontak, keahlian, dan sertifikat, sementara kolom utama memuat profil, pengalaman, dan pendidikan.'
+  },
+  banner: {
+    label: 'Header Banner',
+    desc: '<strong>Header Banner</strong> (Gaya Resmume): blok kepala penuh warna aksen di bagian atas dengan tata letak 2 kolom bersih di bawahnya.'
+  },
+  timeline: {
+    label: 'Timeline Karir',
+    desc: '<strong>Timeline Karir</strong>: garis vertikal dan titik penanda kronologis pada pengalaman kerja serta pendidikan agar jenjang karir terlihat runtut.'
+  },
+  monaco: {
+    label: 'Monaco',
+    desc: '<strong>Monaco</strong> (2 Kolom): pengalaman & pendidikan di kolom utama kiri, didukung panel kanan ringkas untuk keterampilan.'
+  },
+  zurich: {
+    label: 'Zurich',
+    desc: '<strong>Zurich</strong> (2 Kolom Padat): proporsi rapat dan efisien agar banyak riwayat pengalaman muat dalam satu halaman.'
+  },
+  cleanboxy: {
+    label: 'Cleanboxy',
+    desc: '<strong>Cleanboxy</strong> (2 Kolom Kotak): setiap bagian dibingkai kartu bersih beraksen atas untuk pemindaian visual cepat.'
+  },
   modern: {
     label: 'Modern',
-    desc: 'Desain <strong>Modern</strong>: tata letak bersih dan terstruktur dengan aksen warna pilihan untuk CV maupun surat lamaran.'
+    desc: '<strong>Modern</strong> (1 Kolom): tata letak klasik modern dengan pemisah garis aksen yang seimbang.'
   },
   classic: {
     label: 'Klasik',
-    desc: 'Desain <strong>Klasik</strong>: huruf serif formal yang rapi untuk industri perbankan, hukum, pendidikan, dan pemerintahan.'
+    desc: '<strong>Klasik</strong> (1 Kolom): tampilan tradisional formal yang cocok untuk perbankan, pemerintahan, dan akademik.'
   },
   minimal: {
     label: 'Minimalis',
-    desc: 'Desain <strong>Minimalis</strong>: ruang napas lega dan garis aksen halus untuk tampilan ringan dan modern.'
-  },
-  bold: {
-    label: 'Profesional',
-    desc: 'Desain <strong>Profesional</strong>: header beraksen tegas agar identitas dan posisi target lebih menonjol.'
+    desc: '<strong>Minimalis</strong> (1 Kolom): garis aksen halus di sisi judul bagian untuk estetika bersih dan ringan.'
   },
   executive: {
     label: 'Eksekutif',
-    desc: 'Desain <strong>Eksekutif</strong>: garis tepi kiri berwibawa dan tipografi serif untuk peran manajerial atau senior.'
+    desc: '<strong>Eksekutif</strong> (1 Kolom): aksen garis tepi kiri tebal yang berwibawa untuk posisi manajerial atau senior.'
   },
   ats: {
     label: 'ATS Ramah Sistem',
-    desc: 'Desain <strong>ATS Ramah Sistem</strong>: satu kolom polos tanpa dekorasi rumit atau foto agar mudah dibaca sistem ATS (Applicant Tracking System).'
+    desc: '<strong>ATS Ramah Sistem</strong> (1 Kolom Polos): tanpa kolom ganda, foto, atau kotak dekoratif agar 100% mudah dibaca sistem ATS.'
   }
 };
 
 const DEFAULT_PHOTO_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23eef2ff'/%3E%3Ccircle cx='40' cy='30' r='13' fill='%2394a3b8'/%3E%3Cpath d='M18 68c2-13 12-20 22-20s20 7 22 20' fill='%2394a3b8'/%3E%3C/svg%3E";
 
 let mode = 'cv';
-let template = 'modern';
+let template = 'sidebar';
 let photoDataUrl = '';
 
 const $ = id => document.getElementById(id);
@@ -568,7 +809,13 @@ function esc(s){
   }[c]));
 }
 function lines(s){ return esc(s).split(/\r?\n+/).map(x => x.trim()).filter(Boolean); }
-function section(title, content){ return content ? `<h3>${title}</h3>${content}` : ''; }
+function section(title, content, boxed = false, timeline = false){
+  if(!content) return '';
+  const inner = timeline ? `<div class="tl-group">${content}</div>` : content;
+  return boxed
+    ? `<div class="box-card"><h3>${title}</h3>${inner}</div>`
+    : `<h3>${title}</h3>${inner}`;
+}
 function entries(s){
   return lines(s).map(x => `<div class="entry"><p>${x.replace(/^[•\-*]\s*/, '')}</p></div>`).join('');
 }
@@ -581,6 +828,50 @@ function showStatus(msg, isError = false){
   bar.style.borderColor = isError ? '#fecaca' : '#bfdbfe';
   bar.style.color = isError ? '#b91c1c' : '#1d4ed8';
   bar.classList.add('show');
+}
+
+function getPaperMetrics(){
+  const sizeKey = $('paperSize') ? $('paperSize').value : 'A4';
+  const marginKey = $('paperMargin') ? $('paperMargin').value : 'normal';
+  const margin = MARGIN_PRESETS[marginKey] || MARGIN_PRESETS.normal;
+
+  let w = 210, h = 297, label = 'A4', cssSize = 'A4 portrait';
+  if(sizeKey === 'CUSTOM'){
+    const cw = parseFloat($('customWidth').value);
+    const ch = parseFloat($('customHeight').value);
+    w = (cw >= 100 && cw <= 450) ? cw : 210;
+    h = (ch >= 140 && ch <= 600) ? ch : 297;
+    label = `Kustom ${w}×${h}mm`;
+    cssSize = `${w}mm ${h}mm`;
+  }else{
+    const preset = PAPER_PRESETS[sizeKey] || PAPER_PRESETS.A4;
+    w = preset.w;
+    h = preset.h;
+    label = preset.label;
+    cssSize = preset.cssSize;
+  }
+  return { sizeKey, marginKey, w, h, marginY: margin.y, marginX: margin.x, label, cssSize };
+}
+
+function applyPaperDimensions(){
+  const m = getPaperMetrics();
+  const root = document.documentElement;
+  root.style.setProperty('--paper-w', `${m.w}mm`);
+  root.style.setProperty('--paper-h', `${m.h}mm`);
+  root.style.setProperty('--paper-pad-y', `${m.marginY}mm`);
+  root.style.setProperty('--paper-pad-x', `${m.marginX}mm`);
+
+  const pageRule = $('dynamicPageRule');
+  if(pageRule){
+    pageRule.textContent = `@page { size: ${m.cssSize}; margin: 0; }`;
+  }
+  render();
+}
+
+function handlePaperSizeChange(){
+  const isCustom = $('paperSize').value === 'CUSTOM';
+  $('customSizeRow').classList.toggle('hidden', !isCustom);
+  applyPaperDimensions();
 }
 
 function syncPhotoThumb(){
@@ -643,21 +934,69 @@ function clearPhoto(){
   showStatus('Opsi tanpa foto diaktifkan.');
 }
 
+function filterCategory(cat){
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  document.querySelectorAll('.template-card').forEach(card => {
+    const match = cat === 'all' || card.dataset.cat === cat;
+    card.classList.toggle('hidden', !match);
+  });
+}
+
+function pickAccent(hex){
+  $('accent').value = hex;
+  syncAccentSwatch();
+  render();
+}
+
+function syncAccentSwatch(){
+  const current = ($('accent').value || '').toLowerCase();
+  document.querySelectorAll('.swatch').forEach(s => {
+    s.classList.toggle('active', (s.dataset.color || '').toLowerCase() === current);
+  });
+}
+
 function buildCvHtml(includePhoto){
   const showPhoto = includePhoto && $('showPhoto').checked && Boolean(photoDataUrl) && template !== 'ats';
   const contact = [val('email'), val('phone'), val('location'), val('link')]
     .filter(Boolean).map(esc).join(' &bull; ');
-
-  const photoHtml = showPhoto
-    ? `<img class="paper-photo" src="${photoDataUrl}" alt="Foto Profil">`
-    : '';
 
   const hasAnyInput = ids.some(id => val(id)) || Boolean(photoDataUrl);
   const emptyHint = !hasAnyInput
     ? '<p>Pratinjau CV akan muncul di sini setelah Anda mengisi formulir.</p>'
     : '';
 
-  return `
+  // Dedicated Full-Height Sidebar Layout (Sidebar 2 Kolom)
+  if(template === 'sidebar'){
+    const sidePhoto = showPhoto ? `<img class="sidebar-photo" src="${photoDataUrl}" alt="Foto Profil">` : '';
+    const sideContact = [val('email'), val('phone'), val('location'), val('link')]
+      .filter(Boolean).map(esc).join('<br>');
+    return `
+      <div class="sidebar-layout">
+        <aside class="sidebar-pane">
+          ${sidePhoto}
+          <h1>${esc(val('name') || 'Nama Lengkap')}</h1>
+          <div class="subtitle">${esc(val('role') || 'Jabatan / Profesi')}</div>
+          <div class="contact">${sideContact || 'Email<br>Telepon<br>Lokasi'}</div>
+          ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '')}
+          ${section('Sertifikat & Info Tambahan', entries(val('extras')))}
+        </aside>
+        <div class="main-pane">
+          ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '')}
+          ${section('Pengalaman Kerja', entries(val('experience')))}
+          ${section('Pendidikan', entries(val('education')))}
+          ${emptyHint}
+        </div>
+      </div>
+    `;
+  }
+
+  const photoHtml = showPhoto
+    ? `<img class="paper-photo" src="${photoDataUrl}" alt="Foto Profil">`
+    : '';
+
+  const headerHtml = `
     <div class="paper-top">
       <div class="paper-identity">
         <h1>${esc(val('name') || 'Nama Lengkap')}</h1>
@@ -666,9 +1005,35 @@ function buildCvHtml(includePhoto){
       </div>
       ${photoHtml}
     </div>
+  `;
+
+  const isBoxed = template === 'cleanboxy';
+  const isTwoCol = TWO_COL_TEMPLATES.has(template);
+  const isTimeline = template === 'timeline';
+
+  if(isTwoCol){
+    const sideHtml = `
+      ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '', isBoxed)}
+      ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '', isBoxed)}
+      ${section('Sertifikat & Info Tambahan', entries(val('extras')), isBoxed)}
+    `;
+    const mainHtml = `
+      ${section('Pengalaman Kerja', entries(val('experience')), isBoxed)}
+      ${section('Pendidikan', entries(val('education')), isBoxed)}
+      ${emptyHint}
+    `;
+    const cols = template === 'monaco'
+      ? `<div class="col-main">${mainHtml}</div><aside class="col-side">${sideHtml}</aside>`
+      : `<aside class="col-side">${sideHtml}</aside><div class="col-main">${mainHtml}</div>`;
+
+    return `${headerHtml}<div class="two-col-wrap">${cols}</div>`;
+  }
+
+  return `
+    ${headerHtml}
     ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '')}
-    ${section('Pendidikan', entries(val('education')))}
-    ${section('Pengalaman Kerja', entries(val('experience')))}
+    ${section('Pengalaman Kerja', entries(val('experience')), false, isTimeline)}
+    ${section('Pendidikan', entries(val('education')), false, isTimeline)}
     ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '')}
     ${section('Sertifikat & Informasi Tambahan', entries(val('extras')))}
     ${emptyHint}
@@ -691,15 +1056,17 @@ function buildLetterHtml(){
     <p>${esc(val('qualification') || 'Saya memiliki kemampuan, ketelitian, dan motivasi untuk berkontribusi secara positif bagi perusahaan. Saya siap belajar, bekerja sama dalam tim, dan menjalankan tanggung jawab dengan baik.')}</p>
     <p>${esc(val('closing'))}</p>
     <p>Hormat saya,</p>
-    <p style="margin-top:48px"><strong>${esc(val('name') || '[Nama Lengkap]')}</strong></p>
+    <p style="margin-top:46px"><strong>${esc(val('name') || '[Nama Lengkap]')}</strong></p>
     <p>${esc([val('phone'), val('email')].filter(Boolean).join(' | '))}</p>
   `;
 }
 
 function render(){
   const accent = $('accent').value || '#3157d5';
+  const font = $('fontFamily').value || "'Calibri', 'Segoe UI', Arial, sans-serif";
   const paper = $('paper');
   paper.style.setProperty('--accent', accent);
+  paper.style.setProperty('--doc-font', font);
   paper.className = `paper tpl-${template}` + (mode === 'letter' ? ' cover-paper' : '');
 
   if(mode === 'cv'){
@@ -711,7 +1078,8 @@ function render(){
   const meta = $('previewMeta');
   if(meta){
     const tplName = (TEMPLATE_META[template] && TEMPLATE_META[template].label) || template;
-    meta.textContent = `Live preview • ${mode === 'cv' ? 'CV' : 'Surat Lamaran'} • ${tplName}`;
+    const m = getPaperMetrics();
+    meta.textContent = `Live preview • ${mode === 'cv' ? 'CV' : 'Surat Lamaran'} • ${tplName} • ${m.label}`;
   }
 }
 
@@ -725,8 +1093,8 @@ function switchMode(m){
 }
 
 function setTemplate(t){
-  template = TEMPLATE_META[t] ? t : 'modern';
-  document.querySelectorAll('.template').forEach(b => {
+  template = TEMPLATE_META[t] ? t : 'sidebar';
+  document.querySelectorAll('.template-card').forEach(b => {
     b.classList.toggle('active', b.dataset.template === template);
   });
   const note = $('templateNote');
@@ -742,12 +1110,17 @@ function saveData(){
     ids.forEach(id => { data[id] = $(id).value; });
     data.template = template;
     data.accent = $('accent').value;
+    data.fontFamily = $('fontFamily').value;
+    data.paperSize = $('paperSize').value;
+    data.paperMargin = $('paperMargin').value;
+    data.customWidth = $('customWidth').value;
+    data.customHeight = $('customHeight').value;
     data.showPhoto = $('showPhoto').checked;
     data.photoDataUrl = photoDataUrl;
     localStorage.setItem('karierku-data', JSON.stringify(data));
-    showStatus('Data berhasil disimpan di penyimpanan lokal browser perangkat ini.');
+    showStatus('Data & pengaturan dokumen berhasil disimpan di perangkat ini.');
   }catch(err){
-    showStatus('Gagal menyimpan data (penyimpanan lokal penuh atau diblokir browser). Coba hapus foto atau gunakan mode normal.', true);
+    showStatus('Gagal menyimpan data (penyimpanan lokal penuh atau diblokir browser).', true);
   }
 }
 
@@ -767,12 +1140,18 @@ function loadData(silent = false){
       if(data[id] !== undefined && $(id)) $(id).value = data[id];
     });
     if(data.accent && $('accent')) $('accent').value = data.accent;
+    if(data.fontFamily && $('fontFamily')) $('fontFamily').value = data.fontFamily;
+    if(data.paperSize && $('paperSize')) $('paperSize').value = data.paperSize;
+    if(data.paperMargin && $('paperMargin')) $('paperMargin').value = data.paperMargin;
+    if(data.customWidth && $('customWidth')) $('customWidth').value = data.customWidth;
+    if(data.customHeight && $('customHeight')) $('customHeight').value = data.customHeight;
     if(data.template) setTemplate(data.template);
     if(typeof data.showPhoto === 'boolean' && $('showPhoto')) $('showPhoto').checked = data.showPhoto;
     photoDataUrl = typeof data.photoDataUrl === 'string' ? data.photoDataUrl : '';
     syncPhotoThumb();
-    render();
-    if(!silent) showStatus('Data tersimpan berhasil dimuat.');
+    syncAccentSwatch();
+    handlePaperSizeChange();
+    if(!silent) showStatus('Data & pengaturan tersimpan berhasil dimuat.');
     return true;
   }catch(err){
     if(!silent) showStatus('Gagal memuat data tersimpan.', true);
@@ -795,15 +1174,89 @@ function resetData(){
 
 function exportWord(){
   const accent = $('accent').value || '#3157d5';
+  const fontFamily = $('fontFamily').value || "'Calibri', 'Segoe UI', Arial, sans-serif";
+  const m = getPaperMetrics();
   const isLetter = mode === 'letter';
-  const fontFamily = (template === 'classic' || template === 'executive')
-    ? 'Georgia, "Times New Roman", serif'
-    : 'Arial, Helvetica, sans-serif';
   const headingColor = template === 'ats' ? '#111111' : accent;
-  const bodyHtml = isLetter ? buildLetterHtml() : buildCvHtml(true);
   const docTitle = isLetter
     ? `Surat-Lamaran-${(val('name') || 'Kandidat').replace(/\s+/g, '-')}`
     : `CV-${(val('name') || 'Kandidat').replace(/\s+/g, '-')}`;
+
+  let bodyHtml = '';
+  if(isLetter){
+    bodyHtml = buildLetterHtml();
+  }else if(template === 'sidebar'){
+    const showPhoto = $('showPhoto').checked && Boolean(photoDataUrl);
+    const sideContact = [val('email'), val('phone'), val('location'), val('link')].filter(Boolean).map(esc).join('<br>');
+    const photoTag = showPhoto ? `<img src="${photoDataUrl}" width="80" height="80" style="object-fit:cover;border:1.5pt solid ${headingColor};margin-bottom:8pt"><br>` : '';
+    bodyHtml = `
+      <table width="100%" cellspacing="0" cellpadding="0">
+        <tr>
+          <td width="35%" valign="top" style="background:#f3f6fc;padding:12pt;border-left:3pt solid ${headingColor}">
+            ${photoTag}
+            <div style="font-size:16pt;font-weight:bold;color:#111827">${esc(val('name') || 'Nama Lengkap')}</div>
+            <div style="font-size:10.5pt;font-weight:bold;color:${headingColor};margin:2pt 0 6pt 0">${esc(val('role') || 'Jabatan / Profesi')}</div>
+            <div style="font-size:9pt;color:#4b5563;border-bottom:1pt solid #cbd5e1;padding-bottom:8pt;margin-bottom:8pt">${sideContact || 'Email<br>Telepon<br>Lokasi'}</div>
+            ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '')}
+            ${section('Sertifikat & Info Tambahan', entries(val('extras')))}
+          </td>
+          <td width="65%" valign="top" style="padding-left:14pt">
+            ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '')}
+            ${section('Pengalaman Kerja', entries(val('experience')))}
+            ${section('Pendidikan', entries(val('education')))}
+          </td>
+        </tr>
+      </table>
+    `;
+  }else{
+    const showPhoto = $('showPhoto').checked && Boolean(photoDataUrl) && template !== 'ats';
+    const contact = [val('email'), val('phone'), val('location'), val('link')].filter(Boolean).map(esc).join(' &bull; ');
+    const photoTag = showPhoto ? `<img src="${photoDataUrl}" width="78" height="94" style="object-fit:cover;border:1pt solid ${headingColor}">` : '';
+    const isBanner = template === 'banner';
+    const headerBg = isBanner ? `background:${headingColor};color:#ffffff;padding:12pt;` : `border-bottom:2pt solid ${headingColor};padding-bottom:8pt;`;
+    const nameColor = isBanner ? '#ffffff' : '#111827';
+    const subColor = isBanner ? '#f1f5f9' : headingColor;
+    const contactColor = isBanner ? '#e2e8f0' : '#4b5563';
+
+    const headerTable = `
+      <table width="100%" cellspacing="0" cellpadding="0" style="${headerBg}margin-bottom:12pt">
+        <tr>
+          <td valign="top">
+            <div style="font-size:20pt;font-weight:bold;color:${nameColor}">${esc(val('name') || 'Nama Lengkap')}</div>
+            <div style="font-size:11.5pt;font-weight:bold;color:${subColor};margin-top:2pt">${esc(val('role') || 'Jabatan / Profesi')}</div>
+            <div style="font-size:9.5pt;color:${contactColor};margin-top:4pt">${contact || 'Email &bull; Telepon &bull; Lokasi'}</div>
+          </td>
+          ${photoTag ? `<td width="86" align="right" valign="top">${photoTag}</td>` : ''}
+        </tr>
+      </table>
+    `;
+
+    if(TWO_COL_TEMPLATES.has(template)){
+      const sideHtml = `
+        ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '')}
+        ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '')}
+        ${section('Sertifikat & Info Tambahan', entries(val('extras')))}
+      `;
+      const mainHtml = `
+        ${section('Pengalaman Kerja', entries(val('experience')))}
+        ${section('Pendidikan', entries(val('education')))}
+      `;
+      const colCells = template === 'monaco'
+        ? `<td width="64%" valign="top" style="padding-right:14pt">${mainHtml}</td><td width="36%" valign="top" style="background:#f8fafc;padding:10pt;border-left:1pt solid #e2e8f0">${sideHtml}</td>`
+        : `<td width="35%" valign="top" style="background:#f8fafc;padding:10pt;border-right:1pt solid #e2e8f0">${sideHtml}</td><td width="65%" valign="top" style="padding-left:14pt">${mainHtml}</td>`;
+
+      bodyHtml = `${headerTable}<table width="100%" cellspacing="0" cellpadding="0"><tr>${colCells}</tr></table>`;
+    }else{
+      bodyHtml = `
+        ${headerTable}
+        ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '')}
+        ${section('Pengalaman Kerja', entries(val('experience')))}
+        ${section('Pendidikan', entries(val('education')))}
+        ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '')}
+        ${section('Sertifikat & Informasi Tambahan', entries(val('extras')))}
+      `;
+    }
+  }
 
   const wordDocument = `<!DOCTYPE html>
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -813,38 +1266,16 @@ function exportWord(){
 <meta charset="UTF-8">
 <title>${esc(docTitle)}</title>
 <style>
+  @page WordSection1 {
+    size: ${m.w}mm ${m.h}mm;
+    margin: ${m.marginY}mm ${m.marginX}mm ${m.marginY}mm ${m.marginX}mm;
+  }
+  div.WordSection1 { page: WordSection1; }
   body {
     font-family: ${fontFamily};
     color: #182230;
-    font-size: 11pt;
-    line-height: 1.5;
-    margin: 24pt;
-  }
-  .paper-top {
-    border-bottom: 2pt solid ${headingColor};
-    padding-bottom: 10pt;
-    margin-bottom: 14pt;
-  }
-  h1 {
-    font-size: 20pt;
-    margin: 0 0 4pt 0;
-    color: #111827;
-  }
-  .subtitle {
-    font-size: 11.5pt;
-    font-weight: bold;
-    color: ${headingColor};
-    margin-bottom: 6pt;
-  }
-  .contact {
-    font-size: 9.5pt;
-    color: #4b5563;
-  }
-  .paper-photo {
-    width: 72pt;
-    height: 86pt;
-    object-fit: cover;
-    margin-top: 8pt;
+    font-size: 10.5pt;
+    line-height: 1.48;
   }
   h2 {
     font-size: 13pt;
@@ -852,34 +1283,22 @@ function exportWord(){
     margin: 14pt 0 8pt 0;
   }
   h3 {
-    font-size: 10.5pt;
+    font-size: 10pt;
     text-transform: uppercase;
     letter-spacing: 0.6pt;
     color: ${headingColor};
     border-bottom: 1pt solid #d1d5db;
-    padding-bottom: 3pt;
-    margin: 14pt 0 6pt 0;
+    padding-bottom: 2.5pt;
+    margin: 11pt 0 5pt 0;
   }
-  p {
-    margin: 4pt 0;
-    font-size: 10.5pt;
-  }
-  .entry {
-    margin-bottom: 6pt;
-  }
-  .date {
-    text-align: right;
-    margin-bottom: 14pt;
-    font-size: 10pt;
-  }
-  .source-note {
-    font-size: 9.5pt;
-    color: #4b5563;
-  }
+  p { margin: 3pt 0; font-size: 10pt; }
+  .entry { margin-bottom: 5pt; }
+  .date { text-align: right; margin-bottom: 14pt; font-size: 10pt; }
+  .source-note { font-size: 9.5pt; color: #4b5563; }
 </style>
 </head>
 <body>
-  <div class="doc-root">${bodyHtml}</div>
+  <div class="WordSection1">${bodyHtml}</div>
 </body>
 </html>`;
 
@@ -894,15 +1313,15 @@ function exportWord(){
   link.click();
   document.body.removeChild(link);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showStatus(`Dokumen ${docTitle}.doc berhasil diunduh dan siap diedit di aplikasi pengolah kata.`);
+  showStatus(`Dokumen ${docTitle}.doc (${m.label}) berhasil diunduh.`);
 }
 
 ids.forEach(id => {
   if($(id)) $(id).addEventListener('input', render);
 });
-if($('accent')) $('accent').addEventListener('change', render);
 syncPhotoThumb();
-render();
+syncAccentSwatch();
+applyPaperDimensions();
 </script>
 </body>
 </html>
