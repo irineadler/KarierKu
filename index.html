@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KarierKu — CV & Surat Lamaran</title>
+<style>
+:root{
+  --ink:#182230;
+  --muted:#667085;
+  --line:#e5e7eb;
+  --brand:#3157d5;
+  --bg:#f4f6fb;
+  --paper:#fff;
+  --accent:#3157d5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+header{
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:14px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  flex-wrap:wrap;
+}
+.logo{font-weight:850;font-size:20px;letter-spacing:-.6px}
+.logo span{color:var(--brand)}
+.tag{color:var(--muted);font-size:12px}
+button,select,input,textarea{font:inherit}
+button{
+  border:0;
+  border-radius:9px;
+  padding:9px 13px;
+  cursor:pointer;
+  font-weight:650;
+  transition:background .15s ease,transform .08s ease,border-color .15s ease;
+}
+button:active{transform:scale(.99)}
+.primary{background:var(--brand);color:#fff}
+.primary:hover{background:#2546b5}
+.soft{background:#eef2ff;color:#2948b8}
+.soft:hover{background:#e0e7ff}
+.plain{background:#f2f4f7;color:#344054}
+.plain:hover{background:#e4e7ec}
+.danger{background:#fff0f0;color:#b42318}
+.danger:hover{background:#ffe4e4}
+
+main{max-width:1460px;margin:22px auto;padding:0 20px}
+.hero{margin:0 0 16px}
+.hero h1{font-size:25px;margin:0 0 4px}
+.hero p{margin:0;color:var(--muted)}
+
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab{background:#e9edf5;color:#475467}
+.tab.active{background:#182f79;color:#fff}
+
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(320px,.95fr) minmax(380px,1.05fr);
+  gap:18px;
+  align-items:start;
+}
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 3px 12px #10182808;
+}
+.panel h2{font-size:16px;margin:0 0 12px}
+.panel h3{
+  font-size:12px;
+  margin:18px 0 9px;
+  color:#344054;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:11px}
+.field label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#475467;
+  margin-bottom:5px;
+}
+.field input,.field textarea,.field select{
+  width:100%;
+  border:1px solid #d0d5dd;
+  border-radius:8px;
+  padding:9px 10px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--brand);
+  box-shadow:0 0 0 3px #3157d51a;
+}
+.field textarea{min-height:74px;resize:vertical}
+
+.photo-box{
+  border:1px dashed #cbd5e1;
+  background:#f8fafc;
+  border-radius:10px;
+  padding:11px;
+  margin-bottom:12px;
+}
+.photo-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+.photo-thumb{
+  width:46px;
+  height:46px;
+  border-radius:8px;
+  object-fit:cover;
+  border:1px solid #d0d5dd;
+  background:#fff;
+}
+.toggle-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#344054;
+  cursor:pointer;
+}
+.toggle-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
+
+.template-row{display:flex;flex-wrap:wrap;gap:7px}
+.template{
+  border:1px solid var(--line);
+  background:#fff;
+  color:#475467;
+  padding:8px 11px;
+  font-size:13px;
+}
+.template:hover{border-color:#b8c4e0;background:#f8faff}
+.template.active{border-color:var(--brand);background:#eef2ff;color:#2445b5}
+.template-note{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:7px;
+  background:#f9fafb;
+  border-radius:8px;
+  padding:8px 10px;
+  border:1px solid #eef0f4;
+}
+
+.preview-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.preview-head h2{margin:0}
+.preview{
+  background:#e9edf5;
+  padding:18px;
+  border-radius:10px;
+  min-height:720px;
+  overflow:auto;
+}
+
+/* Document Paper Styles */
+.paper{
+  background:var(--paper);
+  width:100%;
+  max-width:720px;
+  min-height:900px;
+  margin:auto;
+  padding:44px 48px;
+  box-shadow:0 4px 18px #10182816;
+  color:#222;
+  font-family:Arial,sans-serif;
+}
+.paper-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:18px;
+  border-bottom:2px solid var(--accent);
+  padding-bottom:14px;
+  margin-bottom:18px;
+}
+.paper-identity{flex:1;min-width:0}
+.paper h1{font-size:27px;line-height:1.2;margin:0 0 4px}
+.paper .subtitle{color:var(--accent);font-weight:700;font-size:14px;margin-bottom:8px}
+.paper .contact{font-size:11.5px;color:#555;line-height:1.5;word-break:break-word}
+.paper-photo{
+  width:84px;
+  height:102px;
+  object-fit:cover;
+  border-radius:8px;
+  border:1.5px solid var(--accent);
+  flex-shrink:0;
+}
+.paper h3{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--accent);
+  border-bottom:1px solid #e2e6ec;
+  padding-bottom:4px;
+  margin:17px 0 8px;
+}
+.paper p{margin:4px 0;font-size:12.5px;line-height:1.55;white-space:pre-line}
+.paper .entry{margin-bottom:8px}
+.paper .entry p{margin:2px 0}
+
+/* Template Variations */
+.paper.tpl-classic{
+  font-family:Georgia,"Times New Roman",serif;
+}
+.paper.tpl-classic .paper-top{
+  border-bottom:2px solid #2c3545;
+  text-align:left;
+}
+.paper.tpl-classic .subtitle{color:#2c3545;font-style:italic}
+.paper.tpl-classic h3{
+  color:#2c3545;
+  border-bottom:1px solid #cbd5e1;
+  letter-spacing:.7px;
+}
+.paper.tpl-classic .paper-photo{border-radius:4px;border-color:#2c3545}
+
+.paper.tpl-minimal{
+  font-family:"Helvetica Neue",Arial,sans-serif;
+  padding:40px 44px;
+}
+.paper.tpl-minimal .paper-top{
+  border-bottom:1px solid #d0d5dd;
+  padding-bottom:12px;
+}
+.paper.tpl-minimal .subtitle{color:#475467;font-weight:600}
+.paper.tpl-minimal h3{
+  color:#344054;
+  border-bottom:0;
+  border-left:3px solid var(--accent);
+  padding-left:8px;
+  letter-spacing:.8px;
+}
+.paper.tpl-minimal .paper-photo{border-radius:50%;width:80px;height:80px;border-color:#d0d5dd}
+
+.paper.tpl-bold{
+  border-top:8px solid var(--accent);
+}
+.paper.tpl-bold .paper-top{
+  background:#f8fafc;
+  margin:-16px -16px 18px;
+  padding:18px;
+  border-radius:8px;
+  border-bottom:2px solid var(--accent);
+}
+
+.paper.tpl-executive{
+  font-family:Georgia,serif;
+  border-left:6px solid var(--accent);
+  padding-left:40px;
+}
+.paper.tpl-executive .paper-top{
+  border-bottom:1.5px solid var(--accent);
+}
+.paper.tpl-executive h3{
+  border-bottom:1.5px solid var(--accent);
+  color:var(--accent);
+}
+
+/* ATS-Friendly Template: strict single-column, clean hierarchy, no photo clutter */
+.paper.tpl-ats{
+  font-family:Arial,Helvetica,sans-serif;
+  color:#111;
+  padding:38px 42px;
+  border:0;
+}
+.paper.tpl-ats .paper-top{
+  display:block;
+  border-bottom:1.5px solid #222;
+  padding-bottom:10px;
+  margin-bottom:14px;
+  background:transparent;
+}
+.paper.tpl-ats h1{
+  font-size:22px;
+  color:#111;
+  letter-spacing:0;
+}
+.paper.tpl-ats .subtitle{
+  color:#222;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.paper.tpl-ats .contact{
+  color:#222;
+  font-size:11.5px;
+}
+.paper.tpl-ats .paper-photo{display:none!important}
+.paper.tpl-ats h3{
+  color:#111;
+  border-bottom:1px solid #444;
+  border-left:0;
+  padding-left:0;
+  letter-spacing:.5px;
+  font-size:12px;
+  margin:14px 0 6px;
+}
+.paper.tpl-ats p{
+  color:#111;
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* Cover Letter Styles */
+.cover-paper p{font-size:13px;line-height:1.75;margin:12px 0}
+.cover-paper h2{font-size:15.5px;margin:20px 0 12px;color:var(--accent)}
+.cover-paper .date{text-align:right;margin-bottom:20px;font-size:12.5px}
+.cover-paper .source-note{font-size:12px;color:#475467;margin-top:-4px}
+.cover-paper.tpl-ats h2,
+.cover-paper.tpl-classic h2,
+.cover-paper.tpl-minimal h2{color:#182230}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.status-bar{
+  margin-top:10px;
+  font-size:12px;
+  color:#1d4ed8;
+  background:#eff6ff;
+  border:1px solid #bfdbfe;
+  padding:8px 10px;
+  border-radius:8px;
+  display:none;
+}
+.status-bar.show{display:block}
+.hidden{display:none!important}
+.notice{
+  background:#f0f6ff;
+  border:1px solid #d6e4ff;
+  color:#2445a5;
+  padding:10px 12px;
+  border-radius:9px;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr}
+  .preview{padding:10px;min-height:540px}
+  .paper{padding:28px 24px;min-height:680px}
+  .paper.tpl-executive{padding-left:24px}
+  header{padding:12px 4%}
+  .tag{display:none}
+}
+@media(max-width:520px){
+  main{padding:0 12px;margin:14px auto}
+  .panel{padding:14px}
+  .grid2{grid-template-columns:1fr}
+  .hero h1{font-size:21px}
+  .paper{padding:22px 16px}
+  .paper-top{flex-direction:column;align-items:flex-start}
+  .paper-photo{width:72px;height:86px}
+  .preview{min-height:460px}
+}
+@media print{
+  body{background:#fff}
+  header,main>.hero,.tabs,.editor,.preview-head,.hint,.status-bar{display:none!important}
+  main{margin:0;padding:0}
+  .workspace{display:block}
+  .preview{padding:0;background:#fff;min-height:0;overflow:visible}
+  .paper{box-shadow:none;max-width:none;width:100%;min-height:0;padding:12mm 14mm;border-left-width:4px}
+  .panel{border:0;padding:0;box-shadow:none}
+  .preview-panel{display:block!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">Karier<span>Ku</span></div>
+    <div class="tag">CV & Surat Lamaran Profesional</div>
+  </div>
+  <div class="actions">
+    <button class="plain" type="button" onclick="resetData()">Reset</button>
+    <button class="soft" type="button" onclick="exportWord()">Ekspor Word (.doc)</button>
+    <button class="primary" type="button" onclick="window.print()">Cetak / Simpan PDF</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Bangun kesan pertama yang kuat.</h1>
+    <p>Isi informasi, pilih desain, lalu lihat hasil dokumen atau unduh ke Word / PDF secara langsung.</p>
+  </div>
+
+  <div class="tabs">
+    <button id="cvTab" class="tab active" type="button" onclick="switchMode('cv')">Pembuat CV</button>
+    <button id="letterTab" class="tab" type="button" onclick="switchMode('letter')">Surat Lamaran</button>
+  </div>
+
+  <div class="workspace">
+    <section class="panel editor">
+      <div id="cvEditor">
+        <h2>Informasi CV</h2>
+        <div class="notice">Mulai dari data diri. Bagian yang tidak diperlukan boleh dikosongkan.</div>
+
+        <h3>Data pribadi & foto profil</h3>
+        <div class="photo-box">
+          <div class="toggle-row">
+            <input id="showPhoto" type="checkbox" checked onchange="render()">
+            <label for="showPhoto" style="margin:0;cursor:pointer">Tampilkan foto profil pada CV (matikan untuk opsi tanpa foto)</label>
+          </div>
+          <div class="photo-controls">
+            <img id="photoPreviewThumb" class="photo-thumb" alt="Pratinjau foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23eef2ff'/%3E%3Ccircle cx='40' cy='30' r='13' fill='%2394a3b8'/%3E%3Cpath d='M18 68c2-13 12-20 22-20s20 7 22 20' fill='%2394a3b8'/%3E%3C/svg%3E">
+            <input id="photoInput" type="file" accept="image/*" style="max-width:220px;font-size:12px" onchange="handlePhotoUpload(event)">
+            <button class="danger" type="button" style="padding:7px 10px;font-size:12px" onclick="clearPhoto()">Hapus / Tanpa Foto</button>
+          </div>
+          <div class="hint" style="margin-top:6px">Format gambar (JPG, PNG, WebP). Template <strong>ATS Ramah Sistem</strong> otomatis menyembunyikan foto agar mudah dibaca sistem rekrutmen.</div>
+        </div>
+
+        <div class="field"><label for="name">Nama lengkap</label><input id="name" placeholder="Contoh: Andi Pratama"></div>
+        <div class="grid2">
+          <div class="field"><label for="role">Jabatan / Profesi</label><input id="role" placeholder="Staf Administrasi"></div>
+          <div class="field"><label for="email">Email</label><input id="email" placeholder="nama@email.com"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="phone">Nomor telepon</label><input id="phone" placeholder="08xxxxxxxxxx"></div>
+          <div class="field"><label for="location">Lokasi</label><input id="location" placeholder="Surabaya, Indonesia"></div>
+        </div>
+        <div class="field"><label for="link">LinkedIn / Portofolio (opsional)</label><input id="link" placeholder="linkedin.com/in/namamu"></div>
+        <div class="field"><label for="summary">Profil singkat</label><textarea id="summary" placeholder="Ceritakan keunggulan dan tujuan profesionalmu..."></textarea></div>
+
+        <h3>Pendidikan</h3>
+        <div class="field"><label for="education">Riwayat pendidikan</label><textarea id="education" placeholder="2020–2024 | S1 Manajemen — Universitas Contoh&#10;IPK 3,70/4,00"></textarea></div>
+
+        <h3>Pengalaman kerja</h3>
+        <div class="field"><label for="experience">Pengalaman (satu pengalaman atau poin per baris)</label><textarea id="experience" placeholder="2023–2024 | Admin Operasional — PT Contoh&#10;• Mengelola dokumen dan laporan harian&#10;• Meningkatkan ketepatan pengarsipan"></textarea></div>
+
+        <h3>Keterampilan & informasi tambahan</h3>
+        <div class="field"><label for="skills">Keterampilan</label><textarea id="skills" placeholder="Microsoft Office, Komunikasi, Administrasi, Kerja tim"></textarea></div>
+        <div class="field"><label for="extras">Sertifikat, bahasa, prestasi (opsional)</label><textarea id="extras" placeholder="Sertifikat Microsoft Excel — 2024&#10;Bahasa Inggris — Menengah"></textarea></div>
+      </div>
+
+      <div id="letterEditor" class="hidden">
+        <h2>Informasi Surat Lamaran</h2>
+        <div class="notice">Data diri dari CV otomatis digunakan. Lengkapi tujuan dan isi surat di bawah.</div>
+        <div class="grid2">
+          <div class="field"><label for="company">Nama perusahaan</label><input id="company" placeholder="PT Maju Bersama"></div>
+          <div class="field"><label for="position">Posisi yang dilamar</label><input id="position" placeholder="Staff Administrasi"></div>
+        </div>
+        <div class="field"><label for="companyAddress">Alamat perusahaan (opsional)</label><input id="companyAddress" placeholder="Jl. ..."></div>
+        <div class="grid2">
+          <div class="field"><label for="letterDate">Kota & tanggal</label><input id="letterDate" placeholder="Surabaya, 7 Desember 2026"></div>
+          <div class="field"><label for="source">Sumber informasi lowongan</label><input id="source" placeholder="Situs resmi perusahaan"></div>
+        </div>
+        <div class="field"><label for="opening">Paragraf pembuka</label><textarea id="opening">Berdasarkan informasi lowongan pekerjaan yang saya peroleh, saya bermaksud mengajukan lamaran untuk posisi tersebut di perusahaan yang Bapak/Ibu pimpin.</textarea></div>
+        <div class="field"><label for="qualification">Alasan dan kualifikasi</label><textarea id="qualification" placeholder="Jelaskan pengalaman, kemampuan, dan alasan Anda cocok untuk posisi ini."></textarea></div>
+        <div class="field"><label for="closing">Paragraf penutup</label><textarea id="closing">Besar harapan saya untuk memperoleh kesempatan mengikuti tahap wawancara agar dapat menjelaskan kualifikasi saya lebih lanjut. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</textarea></div>
+      </div>
+
+      <h3>Desain dokumen</h3>
+      <div class="template-row" id="templates">
+        <button class="template active" type="button" data-template="modern" onclick="setTemplate('modern')">Modern</button>
+        <button class="template" type="button" data-template="classic" onclick="setTemplate('classic')">Klasik</button>
+        <button class="template" type="button" data-template="minimal" onclick="setTemplate('minimal')">Minimalis</button>
+        <button class="template" type="button" data-template="bold" onclick="setTemplate('bold')">Profesional</button>
+        <button class="template" type="button" data-template="executive" onclick="setTemplate('executive')">Eksekutif</button>
+        <button class="template" type="button" data-template="ats" onclick="setTemplate('ats')">ATS Ramah Sistem</button>
+      </div>
+      <div id="templateNote" class="template-note">Desain <strong>Modern</strong>: tata letak bersih dengan aksen warna pilihan untuk CV dan surat lamaran.</div>
+
+      <div class="field" style="margin-top:13px">
+        <label for="accent">Warna aksen</label>
+        <select id="accent">
+          <option value="#3157d5">Biru profesional</option>
+          <option value="#087e6b">Hijau elegan</option>
+          <option value="#7137a8">Ungu modern</option>
+          <option value="#263238">Abu gelap</option>
+          <option value="#a35b24">Cokelat hangat</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button class="soft" type="button" onclick="saveData()">Simpan data</button>
+        <button class="plain" type="button" onclick="loadData()">Muat data tersimpan</button>
+        <button class="soft" type="button" onclick="exportWord()">Unduh Word (.doc)</button>
+      </div>
+      <div id="statusBar" class="status-bar" role="status" aria-live="polite"></div>
+      <p class="hint">Data disimpan secara lokal di browser pada perangkat ini. Gunakan <strong>Ekspor Word (.doc)</strong> untuk mengedit di Microsoft Word / Google Docs / LibreOffice, atau <strong>Cetak / Simpan PDF</strong> untuk menyimpan PDF.</p>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-head">
+        <h2>Pratinjau dokumen</h2>
+        <span class="tag" id="previewMeta">Live preview • CV</span>
+      </div>
+      <div class="preview">
+        <article class="paper tpl-modern" id="paper"></article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const ids = [
+  'name','role','email','phone','location','link',
+  'summary','education','experience','skills','extras',
+  'company','position','companyAddress','letterDate','source',
+  'opening','qualification','closing'
+];
+
+const TEMPLATE_META = {
+  modern: {
+    label: 'Modern',
+    desc: 'Desain <strong>Modern</strong>: tata letak bersih dan terstruktur dengan aksen warna pilihan untuk CV maupun surat lamaran.'
+  },
+  classic: {
+    label: 'Klasik',
+    desc: 'Desain <strong>Klasik</strong>: huruf serif formal yang rapi untuk industri perbankan, hukum, pendidikan, dan pemerintahan.'
+  },
+  minimal: {
+    label: 'Minimalis',
+    desc: 'Desain <strong>Minimalis</strong>: ruang napas lega dan garis aksen halus untuk tampilan ringan dan modern.'
+  },
+  bold: {
+    label: 'Profesional',
+    desc: 'Desain <strong>Profesional</strong>: header beraksen tegas agar identitas dan posisi target lebih menonjol.'
+  },
+  executive: {
+    label: 'Eksekutif',
+    desc: 'Desain <strong>Eksekutif</strong>: garis tepi kiri berwibawa dan tipografi serif untuk peran manajerial atau senior.'
+  },
+  ats: {
+    label: 'ATS Ramah Sistem',
+    desc: 'Desain <strong>ATS Ramah Sistem</strong>: satu kolom polos tanpa dekorasi rumit atau foto agar mudah dibaca sistem ATS (Applicant Tracking System).'
+  }
+};
+
+const DEFAULT_PHOTO_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23eef2ff'/%3E%3Ccircle cx='40' cy='30' r='13' fill='%2394a3b8'/%3E%3Cpath d='M18 68c2-13 12-20 22-20s20 7 22 20' fill='%2394a3b8'/%3E%3C/svg%3E";
+
+let mode = 'cv';
+let template = 'modern';
+let photoDataUrl = '';
+
+const $ = id => document.getElementById(id);
+function val(id){ return $(id) ? $(id).value.trim() : ''; }
+function esc(s){
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function lines(s){ return esc(s).split(/\r?\n+/).map(x => x.trim()).filter(Boolean); }
+function section(title, content){ return content ? `<h3>${title}</h3>${content}` : ''; }
+function entries(s){
+  return lines(s).map(x => `<div class="entry"><p>${x.replace(/^[•\-*]\s*/, '')}</p></div>`).join('');
+}
+
+function showStatus(msg, isError = false){
+  const bar = $('statusBar');
+  if(!bar) return;
+  bar.textContent = msg;
+  bar.style.background = isError ? '#fef2f2' : '#eff6ff';
+  bar.style.borderColor = isError ? '#fecaca' : '#bfdbfe';
+  bar.style.color = isError ? '#b91c1c' : '#1d4ed8';
+  bar.classList.add('show');
+}
+
+function syncPhotoThumb(){
+  const thumb = $('photoPreviewThumb');
+  if(!thumb) return;
+  thumb.src = photoDataUrl || DEFAULT_PHOTO_THUMB;
+}
+
+function handlePhotoUpload(event){
+  const file = event && event.target && event.target.files ? event.target.files[0] : null;
+  if(!file) return;
+  if(!file.type.startsWith('image/')){
+    showStatus('Harap pilih file gambar (JPG, PNG, atau WebP).', true);
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const img = new Image();
+    img.onload = function(){
+      const maxDim = 480;
+      let w = img.width;
+      let h = img.height;
+      if(w > maxDim || h > maxDim){
+        if(w > h){
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        }else{
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      photoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      $('showPhoto').checked = true;
+      syncPhotoThumb();
+      render();
+      showStatus('Foto profil berhasil dimuat ke CV.');
+    };
+    img.onerror = function(){
+      photoDataUrl = String(e.target.result || '');
+      $('showPhoto').checked = true;
+      syncPhotoThumb();
+      render();
+    };
+    img.src = String(e.target.result || '');
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearPhoto(){
+  photoDataUrl = '';
+  $('showPhoto').checked = false;
+  if($('photoInput')) $('photoInput').value = '';
+  syncPhotoThumb();
+  render();
+  showStatus('Opsi tanpa foto diaktifkan.');
+}
+
+function buildCvHtml(includePhoto){
+  const showPhoto = includePhoto && $('showPhoto').checked && Boolean(photoDataUrl) && template !== 'ats';
+  const contact = [val('email'), val('phone'), val('location'), val('link')]
+    .filter(Boolean).map(esc).join(' &bull; ');
+
+  const photoHtml = showPhoto
+    ? `<img class="paper-photo" src="${photoDataUrl}" alt="Foto Profil">`
+    : '';
+
+  const hasAnyInput = ids.some(id => val(id)) || Boolean(photoDataUrl);
+  const emptyHint = !hasAnyInput
+    ? '<p>Pratinjau CV akan muncul di sini setelah Anda mengisi formulir.</p>'
+    : '';
+
+  return `
+    <div class="paper-top">
+      <div class="paper-identity">
+        <h1>${esc(val('name') || 'Nama Lengkap')}</h1>
+        <div class="subtitle">${esc(val('role') || 'Jabatan / Profesi')}</div>
+        <div class="contact">${contact || 'Email &bull; Telepon &bull; Lokasi'}</div>
+      </div>
+      ${photoHtml}
+    </div>
+    ${section('Profil Singkat', val('summary') ? `<p>${esc(val('summary'))}</p>` : '')}
+    ${section('Pendidikan', entries(val('education')))}
+    ${section('Pengalaman Kerja', entries(val('experience')))}
+    ${section('Keterampilan', val('skills') ? `<p>${esc(val('skills'))}</p>` : '')}
+    ${section('Sertifikat & Informasi Tambahan', entries(val('extras')))}
+    ${emptyHint}
+  `;
+}
+
+function buildLetterHtml(){
+  const date = val('letterDate');
+  const addr = val('companyAddress');
+  const src = val('source');
+  return `
+    <div class="date">${esc(date)}</div>
+    <p>Kepada Yth.</p>
+    <p>HRD <strong>${esc(val('company') || '[Nama Perusahaan]')}</strong></p>
+    ${addr ? `<p>${esc(addr)}</p>` : ''}
+    <h2>Perihal: Lamaran Pekerjaan — ${esc(val('position') || '[Posisi]')}</h2>
+    ${src ? `<p class="source-note">Sumber informasi lowongan: ${esc(src)}</p>` : ''}
+    <p>Dengan hormat,</p>
+    <p>${esc(val('opening'))}</p>
+    <p>${esc(val('qualification') || 'Saya memiliki kemampuan, ketelitian, dan motivasi untuk berkontribusi secara positif bagi perusahaan. Saya siap belajar, bekerja sama dalam tim, dan menjalankan tanggung jawab dengan baik.')}</p>
+    <p>${esc(val('closing'))}</p>
+    <p>Hormat saya,</p>
+    <p style="margin-top:48px"><strong>${esc(val('name') || '[Nama Lengkap]')}</strong></p>
+    <p>${esc([val('phone'), val('email')].filter(Boolean).join(' | '))}</p>
+  `;
+}
+
+function render(){
+  const accent = $('accent').value || '#3157d5';
+  const paper = $('paper');
+  paper.style.setProperty('--accent', accent);
+  paper.className = `paper tpl-${template}` + (mode === 'letter' ? ' cover-paper' : '');
+
+  if(mode === 'cv'){
+    paper.innerHTML = buildCvHtml(true);
+  }else{
+    paper.innerHTML = buildLetterHtml();
+  }
+
+  const meta = $('previewMeta');
+  if(meta){
+    const tplName = (TEMPLATE_META[template] && TEMPLATE_META[template].label) || template;
+    meta.textContent = `Live preview • ${mode === 'cv' ? 'CV' : 'Surat Lamaran'} • ${tplName}`;
+  }
+}
+
+function switchMode(m){
+  mode = m === 'letter' ? 'letter' : 'cv';
+  $('cvEditor').classList.toggle('hidden', mode !== 'cv');
+  $('letterEditor').classList.toggle('hidden', mode !== 'letter');
+  $('cvTab').classList.toggle('active', mode === 'cv');
+  $('letterTab').classList.toggle('active', mode === 'letter');
+  render();
+}
+
+function setTemplate(t){
+  template = TEMPLATE_META[t] ? t : 'modern';
+  document.querySelectorAll('.template').forEach(b => {
+    b.classList.toggle('active', b.dataset.template === template);
+  });
+  const note = $('templateNote');
+  if(note && TEMPLATE_META[template]){
+    note.innerHTML = TEMPLATE_META[template].desc;
+  }
+  render();
+}
+
+function saveData(){
+  try{
+    const data = {};
+    ids.forEach(id => { data[id] = $(id).value; });
+    data.template = template;
+    data.accent = $('accent').value;
+    data.showPhoto = $('showPhoto').checked;
+    data.photoDataUrl = photoDataUrl;
+    localStorage.setItem('karierku-data', JSON.stringify(data));
+    showStatus('Data berhasil disimpan di penyimpanan lokal browser perangkat ini.');
+  }catch(err){
+    showStatus('Gagal menyimpan data (penyimpanan lokal penuh atau diblokir browser). Coba hapus foto atau gunakan mode normal.', true);
+  }
+}
+
+function loadData(silent = false){
+  try{
+    const raw = localStorage.getItem('karierku-data');
+    if(!raw){
+      if(!silent) showStatus('Belum ada data tersimpan di perangkat ini.', true);
+      return false;
+    }
+    const data = JSON.parse(raw);
+    if(!data || typeof data !== 'object'){
+      if(!silent) showStatus('Format data tersimpan tidak valid.', true);
+      return false;
+    }
+    ids.forEach(id => {
+      if(data[id] !== undefined && $(id)) $(id).value = data[id];
+    });
+    if(data.accent && $('accent')) $('accent').value = data.accent;
+    if(data.template) setTemplate(data.template);
+    if(typeof data.showPhoto === 'boolean' && $('showPhoto')) $('showPhoto').checked = data.showPhoto;
+    photoDataUrl = typeof data.photoDataUrl === 'string' ? data.photoDataUrl : '';
+    syncPhotoThumb();
+    render();
+    if(!silent) showStatus('Data tersimpan berhasil dimuat.');
+    return true;
+  }catch(err){
+    if(!silent) showStatus('Gagal memuat data tersimpan.', true);
+    return false;
+  }
+}
+
+function resetData(){
+  if(!confirm('Hapus seluruh isian pada formulir?')) return;
+  ids.forEach(id => { if($(id)) $(id).value = ''; });
+  photoDataUrl = '';
+  if($('photoInput')) $('photoInput').value = '';
+  $('showPhoto').checked = true;
+  $('opening').value = 'Berdasarkan informasi lowongan pekerjaan yang saya peroleh, saya bermaksud mengajukan lamaran untuk posisi tersebut di perusahaan yang Bapak/Ibu pimpin.';
+  $('closing').value = 'Besar harapan saya untuk memperoleh kesempatan mengikuti tahap wawancara agar dapat menjelaskan kualifikasi saya lebih lanjut. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.';
+  syncPhotoThumb();
+  render();
+  showStatus('Seluruh isian formulir telah direset.');
+}
+
+function exportWord(){
+  const accent = $('accent').value || '#3157d5';
+  const isLetter = mode === 'letter';
+  const fontFamily = (template === 'classic' || template === 'executive')
+    ? 'Georgia, "Times New Roman", serif'
+    : 'Arial, Helvetica, sans-serif';
+  const headingColor = template === 'ats' ? '#111111' : accent;
+  const bodyHtml = isLetter ? buildLetterHtml() : buildCvHtml(true);
+  const docTitle = isLetter
+    ? `Surat-Lamaran-${(val('name') || 'Kandidat').replace(/\s+/g, '-')}`
+    : `CV-${(val('name') || 'Kandidat').replace(/\s+/g, '-')}`;
+
+  const wordDocument = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<title>${esc(docTitle)}</title>
+<style>
+  body {
+    font-family: ${fontFamily};
+    color: #182230;
+    font-size: 11pt;
+    line-height: 1.5;
+    margin: 24pt;
+  }
+  .paper-top {
+    border-bottom: 2pt solid ${headingColor};
+    padding-bottom: 10pt;
+    margin-bottom: 14pt;
+  }
+  h1 {
+    font-size: 20pt;
+    margin: 0 0 4pt 0;
+    color: #111827;
+  }
+  .subtitle {
+    font-size: 11.5pt;
+    font-weight: bold;
+    color: ${headingColor};
+    margin-bottom: 6pt;
+  }
+  .contact {
+    font-size: 9.5pt;
+    color: #4b5563;
+  }
+  .paper-photo {
+    width: 72pt;
+    height: 86pt;
+    object-fit: cover;
+    margin-top: 8pt;
+  }
+  h2 {
+    font-size: 13pt;
+    color: ${headingColor};
+    margin: 14pt 0 8pt 0;
+  }
+  h3 {
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6pt;
+    color: ${headingColor};
+    border-bottom: 1pt solid #d1d5db;
+    padding-bottom: 3pt;
+    margin: 14pt 0 6pt 0;
+  }
+  p {
+    margin: 4pt 0;
+    font-size: 10.5pt;
+  }
+  .entry {
+    margin-bottom: 6pt;
+  }
+  .date {
+    text-align: right;
+    margin-bottom: 14pt;
+    font-size: 10pt;
+  }
+  .source-note {
+    font-size: 9.5pt;
+    color: #4b5563;
+  }
+</style>
+</head>
+<body>
+  <div class="doc-root">${bodyHtml}</div>
+</body>
+</html>`;
+
+  const blob = new Blob(['\ufeff', wordDocument], {
+    type: 'application/msword;charset=utf-8'
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${docTitle}.doc`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showStatus(`Dokumen ${docTitle}.doc berhasil diunduh dan siap diedit di aplikasi pengolah kata.`);
+}
+
+ids.forEach(id => {
+  if($(id)) $(id).addEventListener('input', render);
+});
+if($('accent')) $('accent').addEventListener('change', render);
+syncPhotoThumb();
+render();
+</script>
+</body>
+</html>
